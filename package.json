@@ -1,0 +1,42 @@
+{
+  "name": "@duyvo1122/elastic-mini-orm",
+  "version": "0.1.3",
+  "description": "A tiny typed Prisma-like ORM layer for Elasticsearch",
+  "license": "MIT",
+  "author": "duyvo",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "clean": "rm -rf dist",
+    "typecheck": "tsc --noEmit",
+    "prepare": "npm run build",
+    "prepublishOnly": "npm run clean && npm run typecheck && npm run build",
+    "release": "npm run clean && npm run typecheck && npm run build && npm publish --access public"
+  },
+  "keywords": [
+    "elasticsearch",
+    "orm",
+    "typescript",
+    "search"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "tsup": "^8.5.0",
+    "typescript": "^5.9.3"
+  }
+}
